@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz | Add Course</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="narrow card">
+        <a class="back-link" href="{{ url_for('teacher_dashboard') }}">
+            ← Teacher Dashboard
+        </a>
+
+        <div class="brand-mark small-mark teacher-mark">T</div>
+
+        <p class="eyebrow">COURSE MANAGEMENT</p>
+        <h1>Add Department / Course</h1>
+
+        <p class="muted">
+            Add a new department or add a new course to an existing department.
+            Every course must have a unique course code inside its department.
+        </p>
+
+        {% if error %}
+        <div class="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label for="department">Department Name</label>
+            <input
+                id="department"
+                name="department"
+                list="department-list"
+                required
+                placeholder="Example: ICT Department"
+            >
+
+            <datalist id="department-list">
+                {% for department in departments %}
+                <option value="{{ department }}">
+                {% endfor %}
+            </datalist>
+
+            <label for="course_name">Course Name</label>
+            <input
+                id="course_name"
+                name="course_name"
+                required
+                placeholder="Example: Web Programming"
+            >
+
+            <label for="course_code">Course Code</label>
+            <input
+                id="course_code"
+                name="course_code"
+                required
+                maxlength="20"
+                placeholder="Example: ICT-105"
+            >
+
+            <button class="button full-width" type="submit">
+                Save Department / Course
+            </button>
+        </form>
+    </main>
+
+</body>
+</html>

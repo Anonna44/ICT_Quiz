@@ -1,0 +1,52 @@
+{
+  "ICT Department": [
+    {
+      "name": "Web Programming",
+      "code": "ICT-101"
+    },
+    {
+      "name": "Database Management System",
+      "code": "ICT-102"
+    },
+    {
+      "name": "Data Communication",
+      "code": "ICT-103"
+    },
+    {
+      "name": "Object Oriented Programming",
+      "code": "ICT-104"
+    }
+  ],
+  "CSE Department": [
+    {
+      "name": "Data Structures",
+      "code": "CSE-201"
+    },
+    {
+      "name": "Computer Networks",
+      "code": "CSE-202"
+    },
+    {
+      "name": "Operating Systems",
+      "code": "CSE-203"
+    },
+    {
+      "name": "Software Engineering",
+      "code": "CSE-204"
+    }
+  ],
+  "EEE Department": [
+    {
+      "name": "Digital Electronics",
+      "code": "EEE-301"
+    },
+    {
+      "name": "Microprocessor",
+      "code": "EEE-302"
+    },
+    {
+      "name": "Communication Engineering",
+      "code": "EEE-303"
+    }
+  ]
+}

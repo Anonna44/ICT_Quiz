@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz | Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-page">
+
+    <main class="quiz-wrap">
+        <section class="result-card card">
+            <p class="eyebrow">EXAM RESULT</p>
+
+            <h1>{{ course }}</h1>
+
+            <p class="course-code-badge">
+                Course Code: {{ course_code }}
+            </p>
+
+            <p class="muted">
+                {{ department }} · Student: {{ username }} · ID: {{ student_id }}
+            </p>
+
+            <p>Correct: {{ correct }} · Wrong: {{ wrong }} · Written answers are pending teacher review.</p><div class="score-circle">
+                <strong>{{ score }}/{{ total }}</strong>
+                <span>{{ percentage }}%</span>
+            </div>
+
+            <div class="actions center-actions">
+                <a class="button" href="{{ url_for('student_courses') }}">
+                    Choose Another Course
+                </a>
+                <a class="button" href="{{ url_for('result_pdf') }}">Download PDF</a>
+                <a class="button button-secondary" href="{{ url_for('student_dashboard') }}">Dashboard</a>
+                <a class="button button-secondary" href="{{ url_for('logout') }}">
+                    Logout
+                </a>
+            </div>
+        </section>
+
+        <section class="question-list">
+            <div class="review-heading">
+                <div>
+                    <p class="eyebrow">ANSWER REVIEW</p>
+                    <h2>Check Your Answers</h2>
+                </div>
+            </div>
+
+            {% for question in questions %}
+            {% set question_index = loop.index0 %}
+
+            <article class="question-card">
+                <div class="question-number">
+                    QUESTION {{ loop.index }}
+                </div>
+
+                <h2>{{ question.question }}</h2>
+
+                <p>
+                    Your answer:
+                    <strong>
+                        {{ answers[question_index] if answers[question_index] else 'Not answered' }}
+                    </strong>
+                </p>
+
+                {% if question.get('type','mcq') == 'written' %}
+                <p class="muted">Written answer: pending teacher evaluation.</p>
+                {% else %}
+                <p class="correct-answer">Correct answer: <strong>{{ question.answer }}</strong></p>
+                {% endif %}
+
+                {% if question.get('type','mcq') == 'written' %}
+                <span class="status">Pending Review</span>
+                {% elif answers[question_index] == question.answer %}
+                <span class="status status-correct">Correct</span>
+                {% else %}
+                <span class="status status-wrong">Review</span>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </section>
+    </main>
+
+</body>
+</html>

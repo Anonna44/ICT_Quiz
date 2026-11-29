@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz | Student Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="narrow card">
+        <a class="back-link" href="{{ url_for('home') }}">
+            ← Home
+        </a>
+
+        <div class="brand-mark small-mark">S</div>
+
+        <p class="eyebrow">STUDENT PANEL</p>
+        <h1>Student Login</h1>
+
+        <p class="muted">
+            Login and choose your department and course.
+        </p>
+
+        {% if error %}
+        <div class="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" required>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+
+            <button class="button full-width" type="submit">
+                Login & Choose Course →
+            </button>
+        </form>
+
+        <p class="muted small center">
+            New student?
+            <a class="text-link" href="{{ url_for('student_register') }}">
+                Create student account
+            </a>
+        </p>
+    </main>
+
+</body>
+</html>

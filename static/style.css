@@ -1,0 +1,718 @@
+/* ==============================
+   BASIC PAGE SETTINGS
+   ============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --dark: #172033;
+    --blue: #2563eb;
+    --green: #16865b;
+    --muted: #667085;
+    --border: #e5eaf1;
+    --light: #f4f7fb;
+    --danger: #b42318;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--light);
+    color: var(--dark);
+}
+
+body::before {
+    content: "";
+    display: block;
+    height: 4px;
+    background: linear-gradient(90deg, #0f766e, #2563eb, #7c3aed);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+/* ==============================
+   COMMON LAYOUT
+   ============================== */
+
+.home-wrap,
+.quiz-wrap,
+.selection-wrap {
+    width: min(1120px, 92%);
+    margin: auto;
+}
+
+.narrow {
+    width: min(500px, 92%);
+    margin: 70px auto;
+}
+
+.card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 15px 50px rgba(23, 32, 51, 0.05);
+}
+
+.topbar {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-dot,
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--dark);
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.brand small {
+    display: block;
+    color: #738095;
+    margin-top: 3px;
+}
+
+.small-mark {
+    margin-bottom: 12px;
+}
+
+.teacher-mark {
+    background: var(--blue);
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--blue);
+}
+
+h1 {
+    margin: 8px 0 12px;
+    font-size: 32px;
+}
+
+h2,
+h3 {
+    color: var(--dark);
+}
+
+.muted {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.small {
+    font-size: 13px;
+}
+
+.center {
+    text-align: center;
+}
+
+.center-actions {
+    justify-content: center;
+}
+
+.back-link {
+    display: inline-block;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   BUTTONS
+   ============================== */
+
+.actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.button {
+    display: inline-block;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    background: var(--dark);
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.button:hover {
+    transform: translateY(-1px);
+}
+
+.button-secondary {
+    background: #e8edf4;
+    color: var(--dark);
+}
+
+.danger-button {
+    background: var(--danger);
+}
+
+.teacher-button {
+    background: var(--green);
+}
+
+.text-link {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.full-width {
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+}
+
+/* ==============================
+   HOME PAGE
+   ============================== */
+
+.home-page {
+    background: #f7f9fc;
+}
+
+.baust-hero {
+    max-width: 1050px;
+    margin: 6vh auto 30px;
+    padding: 52px 28px 30px;
+    text-align: center;
+}
+
+.home-logo {
+    margin: 0 auto 20px;
+}
+
+.baust-hero .eyebrow {
+    margin-bottom: 10px;
+}
+
+.baust-hero h1 {
+    font-size: clamp(2rem, 5vw, 3.3rem);
+    margin-bottom: 12px;
+}
+
+.center-lead {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.lead {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+.panel-grid {
+    max-width: 900px;
+    margin: 34px auto 10px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.panel-card {
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 15px 45px rgba(49, 45, 112, 0.09);
+}
+
+.panel-card h2 {
+    margin: 14px 0 8px;
+}
+
+.panel-card p {
+    color: var(--muted);
+    min-height: 78px;
+    line-height: 1.6;
+}
+
+.panel-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #796bf0, #4937c5);
+    font-weight: 800;
+}
+
+.teacher-icon {
+    background: linear-gradient(135deg, #1d8b78, #126354);
+}
+
+.panel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.panel-actions .button {
+    flex: 1;
+    min-width: 170px;
+    text-align: center;
+}
+
+.feature-section,
+.course-preview {
+    padding: 55px 0;
+}
+
+.review-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: end;
+    margin-bottom: 25px;
+}
+
+.review-heading h2 {
+    margin: 5px 0;
+    font-size: 28px;
+}
+
+.center-heading {
+    display: block;
+    text-align: center;
+}
+
+.center-heading .muted {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.department-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.department-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 30px rgba(23, 32, 51, 0.04);
+}
+
+.dept-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #e8efff;
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.course-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.course-list span {
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+    color: #475467;
+}
+
+.course-list strong {
+    color: var(--blue);
+}
+
+footer {
+    text-align: center;
+    color: #98a2b3;
+    padding: 35px;
+}
+
+/* ==============================
+   FORMS
+   ============================== */
+
+label {
+    display: block;
+    font-weight: 700;
+    margin: 16px 0 7px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #d0d5dd;
+    border-radius: 9px;
+    outline: none;
+    background: #ffffff;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.alert {
+    background: #fff0f0;
+    border: 1px solid #f2b8b5;
+    color: var(--danger);
+    padding: 12px;
+    border-radius: 10px;
+    margin: 18px 0;
+}
+
+.course-code-help,
+.course-code-badge {
+    display: inline-block;
+    color: var(--blue);
+    background: #eef4ff;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* ==============================
+   COURSE SELECTION
+   ============================== */
+
+.selection-page {
+    background: var(--light);
+}
+
+.selection-hero {
+    margin: 38px 0;
+}
+
+.selection-form {
+    max-width: 600px;
+}
+
+.catalog {
+    padding-bottom: 60px;
+}
+
+/* ==============================
+   QUIZ PAGE
+   ============================== */
+
+.quiz-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.timer {
+    min-width: 130px;
+    text-align: center;
+    background: var(--dark);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 14px;
+}
+
+.timer span,
+.timer small {
+    display: block;
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+.timer strong {
+    font-size: 30px;
+}
+
+.timer-warning {
+    background: var(--danger);
+}
+
+.progress-track {
+    height: 9px;
+    background: #e4e9f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 22px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: var(--blue);
+    transition: width 0.2s ease;
+}
+
+.question-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+    margin: 18px 0;
+}
+
+.question-number {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--blue);
+    letter-spacing: 1.5px;
+}
+
+.question-card h2 {
+    font-size: 20px;
+    margin: 10px 0 20px;
+}
+
+.options {
+    display: grid;
+    gap: 10px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 14px;
+    border: 1px solid #e1e6ee;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.option input {
+    width: auto;
+}
+
+.option:has(input:checked) {
+    border-color: var(--blue);
+    background: #f2f6ff;
+}
+
+/* ==============================
+   RESULT PAGE
+   ============================== */
+
+.result-card {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 10px solid #dbe7ff;
+    margin: 25px auto;
+    display: grid;
+    place-items: center;
+}
+
+.score-circle strong {
+    font-size: 28px;
+}
+
+.score-circle span {
+    margin-top: -35px;
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.status-correct {
+    background: #e8f7ee;
+    color: #16794c;
+}
+
+.status-wrong {
+    background: #fff0f0;
+    color: var(--danger);
+}
+
+.correct-answer {
+    color: #16794c;
+}
+
+/* ==============================
+   TEACHER DASHBOARD
+   ============================== */
+
+.dashboard-page {
+    background: var(--light);
+}
+
+.teacher-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.teacher-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 18px 0;
+}
+
+.stat-box {
+    text-align: center;
+}
+
+.stat-box strong {
+    font-size: 30px;
+    display: block;
+    color: var(--blue);
+}
+
+.stat-box span {
+    color: var(--muted);
+}
+
+.teacher-question {
+    position: relative;
+}
+
+.teacher-options {
+    display: grid;
+    gap: 8px;
+}
+
+.teacher-options div {
+    padding: 10px 12px;
+    background: #f5f7fa;
+    border-radius: 8px;
+}
+
+.teacher-options .correct-option {
+    background: #e8f7ee;
+    color: #16794c;
+    font-weight: 700;
+}
+
+.teacher-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.teacher-actions form {
+    display: inline;
+}
+
+.results-section {
+    margin: 40px 0 70px;
+}
+
+.table-wrap {
+    overflow: auto;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+th,
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e8edf3;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #f7f9fc;
+}
+
+/* ==============================
+   MOBILE RESPONSIVE DESIGN
+   ============================== */
+
+@media (max-width: 800px) {
+    .panel-grid,
+    .department-grid,
+    .teacher-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar,
+    .teacher-top,
+    .quiz-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .actions {
+        width: 100%;
+    }
+
+    .actions .button {
+        flex: 1;
+        text-align: center;
+    }
+
+    .card {
+        padding: 22px;
+    }
+
+    .baust-hero {
+        padding: 35px 10px 20px;
+    }
+
+    .panel-card {
+        padding: 22px;
+    }
+}

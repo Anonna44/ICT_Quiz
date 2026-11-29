@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz | Empty Course</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="narrow card center">
+        <div class="brand-mark small-mark">Q</div>
+
+        <p class="eyebrow">COURSE</p>
+        <h1>{{ course }}</h1>
+
+        <p class="course-code-badge">
+            Course Code: {{ course_code }}
+        </p>
+
+        <p class="muted">
+            {{ department }} does not have any questions for this course yet.
+        </p>
+
+        <a class="button" href="{{ back_url }}">
+            Choose Another Course
+        </a>
+    </main>
+
+</body>
+</html>

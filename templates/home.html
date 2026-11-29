@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Application | BAUST</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page">
+
+    <main class="home-wrap">
+        <header class="topbar">
+            <div class="brand">
+                <span class="brand-dot">Q</span>
+                <div>
+                    <strong>Quiz Application</strong>
+                    <small>Multi-Department & Multi-Course</small>
+                </div>
+            </div>
+        </header>
+
+        <section class="baust-hero">
+            <div class="brand-mark home-logo">Q</div>
+
+            <p class="eyebrow">BANGLADESH ARMY UNIVERSITY OF SCIENCE AND TECHNOLOGY</p>
+
+            <h1>Welcome to Our Quiz Application</h1>
+
+            <p class="lead center-lead">
+                A simple quiz platform where students can take course exams
+                and teachers can manage questions and view student results.
+            </p>
+        </section>
+
+        <section class="panel-grid">
+            <article class="panel-card">
+                <div class="panel-icon">S</div>
+                <h2>Student Panel</h2>
+                <p>
+                    Create a student account, select your department and course,
+                    take the exam and see your result.
+                </p>
+                <div class="panel-actions">
+                    <a class="button" href="{{ url_for('login') }}">
+                        Student Login
+                    </a>
+                    <a class="button button-secondary" href="{{ url_for('student_register') }}">
+                        Create Account
+                    </a>
+                </div>
+            </article>
+
+            <article class="panel-card">
+                <div class="panel-icon teacher-icon">T</div>
+                <h2>Teacher Panel</h2>
+                <p>
+                    Create a teacher account, select a course, add or update
+                    questions and check student scores and details.
+                </p>
+                <div class="panel-actions">
+                    <a class="button teacher-button" href="{{ url_for('teacher_login') }}">
+                        Teacher Login
+                    </a>
+                    <a class="button button-secondary" href="{{ url_for('teacher_register') }}">
+                        Create Account
+                    </a>
+                </div>
+            </article>
+        </section>
+
+        <section class="course-preview">
+            <div class="review-heading center-heading">
+                <p class="eyebrow">AVAILABLE COURSES</p>
+                <h2>Departments & Courses</h2>
+                <p class="muted">
+                    Course codes are shown so students and teachers can easily
+                    identify each course.
+                </p>
+            </div>
+
+            <div class="department-grid">
+                {% for department, department_courses in courses.items() %}
+                <article class="department-card">
+                    <span class="dept-icon">D</span>
+                    <h3>{{ department }}</h3>
+
+                    <div class="course-list">
+                        {% for course in department_courses %}
+                        <span>
+                            <strong>{{ course.code }}</strong>
+                            - {{ course.name }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Bangladesh Army University of Science and Technology &copy; 2026
+    </footer>
+
+</body>
+</html>

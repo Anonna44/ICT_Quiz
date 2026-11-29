@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz | Teacher Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-page">
+
+    <main class="quiz-wrap">
+        <header class="teacher-top card">
+            <div>
+                <p class="eyebrow">TEACHER DASHBOARD</p>
+                <h1>{{ course }}</h1>
+                <p class="course-code-badge">Course Code: {{ course_code }}</p>
+                <p class="muted">
+                    {{ department }} · Teacher: {{ username }} · {{ email }}
+                </p>
+                <p class="muted">
+                    Manage questions and see student scores for this course.
+                </p>
+            </div>
+
+            <div class="actions">
+                <a class="button" href="{{ url_for('teacher_add') }}">
+                    + Add Question
+                </a>
+                <a class="button button-secondary" href="{{ url_for('teacher_courses') }}">
+                    Change Course
+                </a>
+                <a class="button button-secondary" href="{{ url_for('teacher_add_course') }}">
+                    + Add Course
+                </a>
+                <a class="button button-secondary" href="{{ url_for('logout') }}">
+                    Logout
+                </a>
+            </div>
+        </header>
+
+        <div class="teacher-stats">
+            <div class="stat-box card">
+                <strong>{{ questions|length }}</strong>
+                <span>Course Questions</span>
+            </div>
+
+            <div class="stat-box card">
+                <strong>{{ results|length }}</strong>
+                <span>Exam Attempts</span>
+            </div>
+
+            <div class="stat-box card">
+                <strong>{{ departments|length }}</strong>
+                <span>Average Score: {{ average }}%</span>
+            </div>
+        </div>
+
+        <section class="card">
+            <p class="eyebrow">ANALYTICS & RANKING</p><h2>Class Performance</h2>
+            <p>Attempts: {{ results|length }} · Average: {{ average }}%</p><h3>Student Ranking</h3>
+            {% if ranking %}<div class="table-wrap"><table><tr><th>Rank</th><th>Student</th><th>Student ID</th><th>Student ID</th><th>Score</th><th>Percentage</th></tr>
+            {% for r in ranking %}<tr><td>{{ loop.index }}</td><td>{{ r.student_username }}</td><td>{{ r.get('student_id','') }}</td><td>{{ r.score }}/{{ r.total }}</td><td>{{ r.percentage }}%</td></tr>{% endfor %}</table></div>{% else %}<p>No ranking data yet.</p>{% endif %}
+        </section>
+        <section class="question-list">
+            <div class="review-heading">
+                <div>
+                    <p class="eyebrow">QUESTION BANK</p>
+                    <h2>{{ course }} Questions</h2>
+                </div>
+
+                <div class="actions">
+                    <a class="button" href="{{ url_for('teacher_add') }}">
+                        + Add Question
+                    </a>
+
+                    {% if questions %}
+                    <form method="POST"
+                          action="{{ url_for('teacher_delete_all') }}"
+                          onsubmit="return confirm('Delete ALL questions from this course?');">
+                        <button class="button danger-button" type="submit">
+                            Delete All Questions
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if not questions %}
+            <div class="question-card center">
+                <h2>No questions yet.</h2>
+                <p class="muted">
+                    Add the first question for this course.
+                </p>
+            </div>
+            {% endif %}
+
+            {% for question in questions %}
+            <article class="question-card teacher-question">
+                <div class="question-number">
+                    QUESTION {{ loop.index }}
+                </div>
+
+                <h2>{{ question.question }}</h2><p class="muted">{{ question.get("type","mcq")|upper }} · {{ question.get("marks",1) }} mark(s)</p>
+
+                <div class="teacher-options">
+                    {% for option in question.get("options", []) %}
+                    <div class="{% if option == question.get("answer","") %}correct-option{% endif %}">
+                        {% if option == question.get("answer","") %}
+                        ✓
+                        {% endif %}
+                        {{ option }}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="teacher-actions">
+                    <a class="button" href="{{ url_for('teacher_edit', question_id=question.id) }}">
+                        Edit
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('teacher_delete', question_id=question.id) }}"
+                          onsubmit="return confirm('Delete this question?');">
+                        <button class="button danger-button" type="submit">
+                            Delete
+                        </button>
+                    </form>
+                </div>
+            </article>
+            {% endfor %}
+        </section>
+
+        <section class="results-section">
+            <div class="review-heading">
+                <div>
+                    <p class="eyebrow">STUDENT RESULTS</p>
+                    <h2>{{ course }} Exam Results</h2>
+                </div>
+            </div>
+
+            {% if results %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th><th>Student ID</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Course</th>
+                            <th>Course Code</th>
+                            <th>Score</th>
+                            <th>Percentage</th>
+                            <th>Date</th><th>Written</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for result in results %}
+                        <tr>
+                            <td>{{ result.student_username }}</td><td>{{ result.get("student_id","") }}</td>
+                            <td>{{ result.student_email }}</td>
+                            <td>{{ result.department }}</td>
+                            <td>{{ result.course }}</td>
+                            <td>{{ result.course_code }}</td>
+                            <td>{{ result.score }}/{{ result.total }}</td>
+                            <td>{{ result.percentage }}%</td>
+                            <td>{{ result.date }}</td>
+                            <td>{% if result.get('written') %}<a class="text-link" href="{{ url_for('teacher_review', result_id=result.result_id) }}">{{ 'Reviewed' if result.get('written_reviewed') else 'Review answers' }}</a>{% else %}—{% endif %}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="question-card center">
+                <p class="muted">
+                    No student has taken this course exam yet.
+                </p>
+            </div>
+            {% endif %}
+        </section>
+    </main>
+
+</body>
+</html>

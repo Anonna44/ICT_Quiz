@@ -1,0 +1,764 @@
+[
+  {
+    "id": 1,
+    "department": "ICT Department",
+    "course": "Web Programming",
+    "question": "Which language defines the structure of a web page?",
+    "options": [
+      "Python",
+      "HTML",
+      "C++",
+      "SQL"
+    ],
+    "answer": "HTML"
+  },
+  {
+    "id": 2,
+    "department": "ICT Department",
+    "course": "Web Programming",
+    "question": "Which language is used to style a web page?",
+    "options": [
+      "CSS",
+      "SQL",
+      "Python",
+      "Java"
+    ],
+    "answer": "CSS"
+  },
+  {
+    "id": 3,
+    "department": "ICT Department",
+    "course": "Database Management System",
+    "question": "Which language is commonly used to query a database?",
+    "options": [
+      "HTML",
+      "SQL",
+      "CSS",
+      "XML"
+    ],
+    "answer": "SQL"
+  },
+  {
+    "id": 4,
+    "department": "CSE Department",
+    "course": "Data Structures",
+    "question": "Which data structure follows FIFO?",
+    "options": [
+      "Stack",
+      "Queue",
+      "Tree",
+      "Graph"
+    ],
+    "answer": "Queue"
+  },
+  {
+    "id": 5,
+    "department": "CSE Department",
+    "course": "Computer Networks",
+    "question": "What does LAN stand for?",
+    "options": [
+      "Local Area Network",
+      "Large Access Node",
+      "Long Area Network",
+      "Local Access Number"
+    ],
+    "answer": "Local Area Network"
+  },
+  {
+    "id": 6,
+    "department": "EEE Department",
+    "course": "Microprocessor",
+    "question": "Which processor is commonly studied in basic microprocessor courses?",
+    "options": [
+      "8086",
+      "8080 only",
+      "8051 only",
+      "Z80 only"
+    ],
+    "answer": "8086"
+  },
+  {
+    "id": 7,
+    "department": "ICT Department",
+    "course": "Web Programming",
+    "course_code": "ICT-101",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which HTML tag creates a hyperlink?",
+    "options": [
+      "<a>",
+      "<p>",
+      "<img>",
+      "<div>"
+    ],
+    "answer": "<a>"
+  },
+  {
+    "id": 8,
+    "department": "ICT Department",
+    "course": "Web Programming",
+    "course_code": "ICT-101",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which CSS property changes text color?",
+    "options": [
+      "font-style",
+      "color",
+      "background",
+      "display"
+    ],
+    "answer": "color"
+  },
+  {
+    "id": 9,
+    "department": "ICT Department",
+    "course": "Web Programming",
+    "course_code": "ICT-101",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which HTML attribute specifies an image path?",
+    "options": [
+      "src",
+      "href",
+      "alt",
+      "class"
+    ],
+    "answer": "src"
+  },
+  {
+    "id": 10,
+    "department": "ICT Department",
+    "course": "Web Programming",
+    "course_code": "ICT-101",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which language runs on the server in this project?",
+    "options": [
+      "HTML",
+      "CSS",
+      "PHP",
+      "XML"
+    ],
+    "answer": "PHP"
+  },
+  {
+    "id": 11,
+    "department": "ICT Department",
+    "course": "Web Programming",
+    "course_code": "ICT-101",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which symbol starts a PHP variable?",
+    "options": [
+      "#",
+      "@",
+      "$",
+      "&"
+    ],
+    "answer": "$"
+  },
+  {
+    "id": 12,
+    "department": "ICT Department",
+    "course": "Web Programming",
+    "course_code": "ICT-101",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which CSS layout system is one-dimensional?",
+    "options": [
+      "Grid",
+      "Flexbox",
+      "Table",
+      "Float"
+    ],
+    "answer": "Flexbox"
+  },
+  {
+    "id": 13,
+    "department": "ICT Department",
+    "course": "Web Programming",
+    "course_code": "ICT-101",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which HTML element contains page metadata?",
+    "options": [
+      "body",
+      "main",
+      "head",
+      "footer"
+    ],
+    "answer": "head"
+  },
+  {
+    "id": 14,
+    "department": "ICT Department",
+    "course": "Web Programming",
+    "course_code": "ICT-101",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which HTTP method commonly sends form data?",
+    "options": [
+      "POST",
+      "GET",
+      "TRACE",
+      "HEAD"
+    ],
+    "answer": "POST"
+  },
+  {
+    "id": 15,
+    "department": "ICT Department",
+    "course": "Web Programming",
+    "course_code": "ICT-101",
+    "type": "mcq",
+    "marks": 1,
+    "question": "What does CSS stand for?",
+    "options": [
+      "Computer Style Sheets",
+      "Cascading Style Sheets",
+      "Creative Styling System",
+      "Colorful Style Syntax"
+    ],
+    "answer": "Cascading Style Sheets"
+  },
+  {
+    "id": 16,
+    "department": "ICT Department",
+    "course": "Web Programming",
+    "course_code": "ICT-101",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which tag is used for the largest standard heading?",
+    "options": [
+      "<h6>",
+      "<head>",
+      "<h1>",
+      "<title>"
+    ],
+    "answer": "<h1>"
+  },
+  {
+    "id": 17,
+    "department": "ICT Department",
+    "course": "Database Management System",
+    "course_code": "ICT-102",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which SQL command retrieves records?",
+    "options": [
+      "GET",
+      "SELECT",
+      "OPEN",
+      "FETCHALL"
+    ],
+    "answer": "SELECT"
+  },
+  {
+    "id": 18,
+    "department": "ICT Department",
+    "course": "Database Management System",
+    "course_code": "ICT-102",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which key uniquely identifies a table row?",
+    "options": [
+      "Foreign key",
+      "Candidate value",
+      "Primary key",
+      "Index only"
+    ],
+    "answer": "Primary key"
+  },
+  {
+    "id": 19,
+    "department": "ICT Department",
+    "course": "Database Management System",
+    "course_code": "ICT-102",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which SQL command adds a new row?",
+    "options": [
+      "INSERT",
+      "UPDATE",
+      "ALTER",
+      "DROP"
+    ],
+    "answer": "INSERT"
+  },
+  {
+    "id": 20,
+    "department": "ICT Department",
+    "course": "Database Management System",
+    "course_code": "ICT-102",
+    "type": "mcq",
+    "marks": 1,
+    "question": "What does DBMS stand for?",
+    "options": [
+      "Data Backup Management Service",
+      "Database Management System",
+      "Digital Base Memory System",
+      "Data Binary Management Software"
+    ],
+    "answer": "Database Management System"
+  },
+  {
+    "id": 21,
+    "department": "ICT Department",
+    "course": "Database Management System",
+    "course_code": "ICT-102",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which clause filters rows?",
+    "options": [
+      "ORDER BY",
+      "GROUP BY",
+      "WHERE",
+      "JOIN"
+    ],
+    "answer": "WHERE"
+  },
+  {
+    "id": 22,
+    "department": "ICT Department",
+    "course": "Database Management System",
+    "course_code": "ICT-102",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which command removes a table definition?",
+    "options": [
+      "DELETE",
+      "DROP",
+      "UPDATE",
+      "SELECT"
+    ],
+    "answer": "DROP"
+  },
+  {
+    "id": 23,
+    "department": "ICT Department",
+    "course": "Database Management System",
+    "course_code": "ICT-102",
+    "type": "mcq",
+    "marks": 1,
+    "question": "A foreign key is used to:",
+    "options": [
+      "Encrypt a table",
+      "Link related tables",
+      "Sort rows",
+      "Create a database"
+    ],
+    "answer": "Link related tables"
+  },
+  {
+    "id": 24,
+    "department": "ICT Department",
+    "course": "Database Management System",
+    "course_code": "ICT-102",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which SQL function counts rows?",
+    "options": [
+      "SUM()",
+      "COUNT()",
+      "TOTAL()",
+      "NUMBER()"
+    ],
+    "answer": "COUNT()"
+  },
+  {
+    "id": 25,
+    "department": "ICT Department",
+    "course": "Database Management System",
+    "course_code": "ICT-102",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which normal form removes partial dependency?",
+    "options": [
+      "1NF",
+      "2NF",
+      "3NF",
+      "BCNF only"
+    ],
+    "answer": "2NF"
+  },
+  {
+    "id": 26,
+    "department": "ICT Department",
+    "course": "Database Management System",
+    "course_code": "ICT-102",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which statement changes existing records?",
+    "options": [
+      "INSERT",
+      "UPDATE",
+      "CREATE",
+      "SELECT"
+    ],
+    "answer": "UPDATE"
+  },
+  {
+    "id": 27,
+    "department": "ICT Department",
+    "course": "Data Communication",
+    "course_code": "ICT-103",
+    "type": "mcq",
+    "marks": 1,
+    "question": "What is the unit of frequency?",
+    "options": [
+      "Bit",
+      "Hertz",
+      "Byte",
+      "Watt"
+    ],
+    "answer": "Hertz"
+  },
+  {
+    "id": 28,
+    "department": "ICT Department",
+    "course": "Data Communication",
+    "course_code": "ICT-103",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which device forwards packets between networks?",
+    "options": [
+      "Switch",
+      "Router",
+      "Repeater",
+      "Hub"
+    ],
+    "answer": "Router"
+  },
+  {
+    "id": 29,
+    "department": "ICT Department",
+    "course": "Data Communication",
+    "course_code": "ICT-103",
+    "type": "mcq",
+    "marks": 1,
+    "question": "What does LAN stand for?",
+    "options": [
+      "Local Area Network",
+      "Long Access Node",
+      "Large Area Number",
+      "Local Analog Network"
+    ],
+    "answer": "Local Area Network"
+  },
+  {
+    "id": 30,
+    "department": "ICT Department",
+    "course": "Data Communication",
+    "course_code": "ICT-103",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which layer handles routing in OSI?",
+    "options": [
+      "Physical",
+      "Data Link",
+      "Network",
+      "Session"
+    ],
+    "answer": "Network"
+  },
+  {
+    "id": 31,
+    "department": "ICT Department",
+    "course": "Data Communication",
+    "course_code": "ICT-103",
+    "type": "mcq",
+    "marks": 1,
+    "question": "What is the full form of FDM?",
+    "options": [
+      "Frequency Division Multiplexing",
+      "Fast Data Mode",
+      "Frequency Digital Method",
+      "File Division Multiplexing"
+    ],
+    "answer": "Frequency Division Multiplexing"
+  },
+  {
+    "id": 32,
+    "department": "ICT Department",
+    "course": "Data Communication",
+    "course_code": "ICT-103",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which topology uses a central device?",
+    "options": [
+      "Bus",
+      "Ring",
+      "Star",
+      "Mesh"
+    ],
+    "answer": "Star"
+  },
+  {
+    "id": 33,
+    "department": "ICT Department",
+    "course": "Data Communication",
+    "course_code": "ICT-103",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which protocol provides reliable transport?",
+    "options": [
+      "UDP",
+      "TCP",
+      "IP",
+      "ARP"
+    ],
+    "answer": "TCP"
+  },
+  {
+    "id": 34,
+    "department": "ICT Department",
+    "course": "Data Communication",
+    "course_code": "ICT-103",
+    "type": "mcq",
+    "marks": 1,
+    "question": "What does bandwidth measure?",
+    "options": [
+      "Storage capacity",
+      "Data carrying capacity",
+      "CPU speed",
+      "Signal delay only"
+    ],
+    "answer": "Data carrying capacity"
+  },
+  {
+    "id": 35,
+    "department": "ICT Department",
+    "course": "Data Communication",
+    "course_code": "ICT-103",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which cable is commonly used in Ethernet LANs?",
+    "options": [
+      "Twisted pair",
+      "Power cable",
+      "Coaxial power cord",
+      "HDMI"
+    ],
+    "answer": "Twisted pair"
+  },
+  {
+    "id": 36,
+    "department": "ICT Department",
+    "course": "Data Communication",
+    "course_code": "ICT-103",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which device regenerates a weak signal?",
+    "options": [
+      "Repeater",
+      "Gateway",
+      "Firewall",
+      "Modem"
+    ],
+    "answer": "Repeater"
+  },
+  {
+    "id": 37,
+    "department": "ICT Department",
+    "course": "Object Oriented Programming",
+    "course_code": "ICT-104",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which concept hides internal implementation?",
+    "options": [
+      "Inheritance",
+      "Encapsulation",
+      "Compilation",
+      "Iteration"
+    ],
+    "answer": "Encapsulation"
+  },
+  {
+    "id": 38,
+    "department": "ICT Department",
+    "course": "Object Oriented Programming",
+    "course_code": "ICT-104",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which feature allows one class to derive from another?",
+    "options": [
+      "Polymorphism",
+      "Inheritance",
+      "Abstraction",
+      "Overloading"
+    ],
+    "answer": "Inheritance"
+  },
+  {
+    "id": 39,
+    "department": "ICT Department",
+    "course": "Object Oriented Programming",
+    "course_code": "ICT-104",
+    "type": "mcq",
+    "marks": 1,
+    "question": "A class is a:",
+    "options": [
+      "Blueprint for objects",
+      "Loop",
+      "Variable only",
+      "Compiler"
+    ],
+    "answer": "Blueprint for objects"
+  },
+  {
+    "id": 40,
+    "department": "ICT Department",
+    "course": "Object Oriented Programming",
+    "course_code": "ICT-104",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which function has the same name as its class?",
+    "options": [
+      "Destructor only",
+      "Constructor",
+      "Friend function",
+      "Main"
+    ],
+    "answer": "Constructor"
+  },
+  {
+    "id": 41,
+    "department": "ICT Department",
+    "course": "Object Oriented Programming",
+    "course_code": "ICT-104",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which operator is used to access members through an object?",
+    "options": [
+      "::",
+      ".",
+      "->>",
+      "#"
+    ],
+    "answer": "."
+  },
+  {
+    "id": 42,
+    "department": "ICT Department",
+    "course": "Object Oriented Programming",
+    "course_code": "ICT-104",
+    "type": "mcq",
+    "marks": 1,
+    "question": "What is polymorphism?",
+    "options": [
+      "One interface, many forms",
+      "Data deletion",
+      "Memory allocation",
+      "Code formatting"
+    ],
+    "answer": "One interface, many forms"
+  },
+  {
+    "id": 43,
+    "department": "ICT Department",
+    "course": "Object Oriented Programming",
+    "course_code": "ICT-104",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which access specifier allows access only inside the class?",
+    "options": [
+      "public",
+      "protected",
+      "private",
+      "global"
+    ],
+    "answer": "private"
+  },
+  {
+    "id": 44,
+    "department": "ICT Department",
+    "course": "Object Oriented Programming",
+    "course_code": "ICT-104",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which symbol is used in C++ to inherit publicly?",
+    "options": [
+      ":",
+      ";",
+      "::",
+      "=>"
+    ],
+    "answer": ":"
+  },
+  {
+    "id": 45,
+    "department": "ICT Department",
+    "course": "Object Oriented Programming",
+    "course_code": "ICT-104",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which keyword creates an object dynamically in C++?",
+    "options": [
+      "malloc",
+      "new",
+      "create",
+      "object"
+    ],
+    "answer": "new"
+  },
+  {
+    "id": 46,
+    "department": "ICT Department",
+    "course": "Object Oriented Programming",
+    "course_code": "ICT-104",
+    "type": "mcq",
+    "marks": 1,
+    "question": "Which function is called when an object is destroyed?",
+    "options": [
+      "Constructor",
+      "Destructor",
+      "Main",
+      "Operator"
+    ],
+    "answer": "Destructor"
+  },
+  {
+    "id": 47,
+    "department": "ICT Department",
+    "course": "Web Programming",
+    "course_code": "",
+    "type": "written",
+    "marks": 5,
+    "question": "Explain the difference between HTML and CSS with examples.",
+    "options": [],
+    "answer": ""
+  },
+  {
+    "id": 48,
+    "department": "ICT Department",
+    "course": "Database Management System",
+    "course_code": "",
+    "type": "written",
+    "marks": 5,
+    "question": "Explain primary key and foreign key with a suitable example.",
+    "options": [],
+    "answer": ""
+  },
+  {
+    "id": 49,
+    "department": "ICT Department",
+    "course": "Data Communication",
+    "course_code": "",
+    "type": "written",
+    "marks": 5,
+    "question": "Explain the OSI model and describe the function of any three layers.",
+    "options": [],
+    "answer": ""
+  },
+  {
+    "id": 50,
+    "department": "ICT Department",
+    "course": "Object Oriented Programming",
+    "course_code": "",
+    "type": "written",
+    "marks": 5,
+    "question": "Explain the four main principles of object-oriented programming.",
+    "options": [],
+    "answer": ""
+  }
+]

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz | Teacher Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="narrow card">
+        <a class="back-link" href="{{ url_for('home') }}">
+            ← Home
+        </a>
+
+        <div class="brand-mark small-mark teacher-mark">T</div>
+
+        <p class="eyebrow">TEACHER PANEL</p>
+        <h1>Teacher Login</h1>
+
+        <p class="muted">
+            Login, then select the department and course you want to manage.
+        </p>
+
+        {% if error %}
+        <div class="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label for="email">Email Address</label>
+            <input id="email" name="email" type="email" required>
+
+            <label for="username">Username</label>
+            <input id="username" name="username" required>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+
+            <button class="button full-width" type="submit">
+                Login & Choose Course →
+            </button>
+        </form>
+
+        <p class="muted small center">
+            New teacher?
+            <a class="text-link" href="{{ url_for('teacher_register') }}">
+                Create teacher account
+            </a>
+        </p>
+    </main>
+
+</body>
+</html>
