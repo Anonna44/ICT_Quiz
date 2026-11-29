@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Application | BAUST</title>
+    <title>ICT Quiz | BAUST</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body class="home-page">
@@ -13,18 +13,20 @@
             <div class="brand">
                 <span class="brand-dot">Q</span>
                 <div>
-                    <strong>Quiz Application</strong>
-                    <small>Multi-Department & Multi-Course</small>
+                    <strong>ICT Quiz</strong>
+                    <small>Multi-Department & Multi-Course Exam Platform</small>
                 </div>
             </div>
         </header>
 
         <section class="baust-hero">
-            <div class="brand-mark home-logo">Q</div>
+            <div class="home-baust-logo-wrap">
+                <img class="home-baust-logo" src="{{ url_for('static', filename='baust-logo.webp') }}" alt="BAUST Logo">
+            </div>
 
-            <p class="eyebrow">BANGLADESH ARMY UNIVERSITY OF SCIENCE AND TECHNOLOGY</p>
+            <h2 class="baust-full-name">Bangladesh Army University of Science and Technology</h2>
 
-            <h1>Welcome to Our Quiz Application</h1>
+            <h1>Welcome to ICT Quiz</h1>
 
             <p class="lead center-lead">
                 A simple quiz platform where students can take course exams

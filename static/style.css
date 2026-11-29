@@ -716,3 +716,85 @@ th {
         padding: 22px;
     }
 }
+
+/* ==============================
+   BAUST HOME BRANDING
+   ============================== */
+
+.home-baust-logo-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 18px;
+}
+
+.home-baust-logo {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.baust-full-name {
+    color: #16865b;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.15;
+    margin: 0 auto 14px;
+    max-width: 1000px;
+    font-weight: 800;
+}
+
+.course-manage-list {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.manage-department {
+    background: #f7f9fc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+}
+
+.manage-department h3 {
+    margin-top: 0;
+}
+
+.manage-course-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 10px;
+}
+
+.manage-course-row strong {
+    display: block;
+    margin-bottom: 3px;
+}
+
+.manage-course-row .muted {
+    display: block;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .baust-full-name {
+        font-size: 2rem;
+    }
+
+    .home-baust-logo {
+        width: 125px;
+        height: 125px;
+    }
+
+    .manage-course-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

@@ -182,6 +182,7 @@ def quiz():
       "department":dept,"course":course,"course_code":(course_info(dept,course) or {}).get("code",""),
       "level":session.get("level"),"term":session.get("term"),"score":round(score,2),"total":total,
       "percentage":percentage,"correct":correct,"wrong":wrong,"written":written,"written_score":None,
+      "question_snapshot":questions,"answers":answers,
       "date":datetime.now().strftime("%Y-%m-%d %H:%M")}
     results=load_results(); results.append(result); save_json(RESULTS_FILE,results)
     session["last_result"]=result; session["last_questions"]=questions; session["last_answers"]=answers
@@ -200,21 +201,103 @@ def result():
 @app.route("/result/pdf")
 @role_required("student")
 def result_pdf():
-    from reportlab.lib.pagesizes import A4
-    from reportlab.pdfgen import canvas
     r=session.get("last_result")
-    if not r: return redirect(url_for("student_dashboard"))
-    buf=io.BytesIO(); c=canvas.Canvas(buf,pagesize=A4)
-    c.setFont("Helvetica-Bold",18); c.drawString(55,790,"ICT Quiz - Exam Result")
-    c.setFont("Helvetica",11)
-    lines=[f"Student: {r['student_username']}",f"Student ID: {r.get('student_id','')}",f"Department: {r['department']}",
-      f"Course: {r['course']} ({r['course_code']})",f"Level: {r.get('level','')}   Term: {r.get('term','')}",
-      f"Score: {r['score']} / {r['total']}",f"Percentage: {r['percentage']}%",f"Correct: {r['correct']}   Wrong: {r['wrong']}",
-      f"Date: {r['date']}","Written answers: pending teacher review" if r.get("written") else "Written answers: none"]
-    y=750
-    for line in lines: c.drawString(55,y,line); y-=25
-    c.save(); buf.seek(0)
-    response=make_response(buf.read()); response.headers["Content-Type"]="application/pdf"
+    questions=session.get("last_questions",[])
+    answers=session.get("last_answers",[])
+    if not r:
+        return redirect(url_for("student_dashboard"))
+    return build_result_pdf(r, questions, answers)
+
+@app.route("/result/pdf/<result_id>")
+@role_required("student")
+def result_pdf_by_id(result_id):
+    r=next((x for x in load_results() if x.get("result_id")==result_id and x.get("student_email")==session.get("email")),None)
+    if not r:
+        return redirect(url_for("student_dashboard"))
+    questions=r.get("question_snapshot",[])
+    answers=r.get("answers",[])
+    return build_result_pdf(r, questions, answers)
+
+def build_result_pdf(r, questions, answers):
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib import colors
+    from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+    from reportlab.lib.enums import TA_CENTER
+    from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image
+    from reportlab.lib.units import mm
+
+    buf=io.BytesIO()
+    doc=SimpleDocTemplate(buf, pagesize=A4, rightMargin=18*mm, leftMargin=18*mm, topMargin=16*mm, bottomMargin=16*mm)
+    styles=getSampleStyleSheet()
+    title_style=ParagraphStyle("Title2", parent=styles["Title"], fontSize=19, leading=23, alignment=TA_CENTER, textColor=colors.HexColor("#16865b"), spaceAfter=6)
+    sub_style=ParagraphStyle("Sub", parent=styles["Normal"], fontSize=9.5, leading=13, alignment=TA_CENTER, textColor=colors.HexColor("#667085"))
+    q_style=ParagraphStyle("Q", parent=styles["Normal"], fontSize=10, leading=14, spaceAfter=4)
+    small_style=ParagraphStyle("Small", parent=styles["Normal"], fontSize=8.5, leading=12)
+
+    story=[]
+    logo_path=os.path.join(BASE_DIR,"static","baust-logo.webp")
+    if os.path.exists(logo_path):
+        try:
+            logo=Image(logo_path, width=24*mm, height=24*mm)
+            logo.hAlign="CENTER"
+            story.append(logo)
+            story.append(Spacer(1,3*mm))
+        except Exception:
+            pass
+    story.append(Paragraph("ICT Quiz - Exam Result", title_style))
+    story.append(Paragraph("Bangladesh Army University of Science and Technology", sub_style))
+    story.append(Spacer(1,5*mm))
+
+    info=[
+        ["Student", str(r.get("student_username","")), "Student ID", str(r.get("student_id","") or "")],
+        ["Department", str(r.get("department","")), "Course", f"{r.get('course','')} ({r.get('course_code','')})"],
+        ["Level", str(r.get("level","") or ""), "Term", str(r.get("term","") or "")],
+        ["Score", f"{r.get('score',0)} / {r.get('total',0)}", "Percentage", f"{r.get('percentage',0)}%"],
+        ["Correct", str(r.get("correct",0)), "Wrong", str(r.get("wrong",0))],
+        ["Date", str(r.get("date","")), "", ""],
+    ]
+    t=Table(info,colWidths=[28*mm,62*mm,28*mm,62*mm])
+    t.setStyle(TableStyle([
+        ("BACKGROUND",(0,0),(0,-1),colors.HexColor("#f0f7f3")),
+        ("BACKGROUND",(2,0),(2,-1),colors.HexColor("#f0f7f3")),
+        ("BOX",(0,0),(-1,-1),0.6,colors.HexColor("#d9e7df")),
+        ("INNERGRID",(0,0),(-1,-1),0.4,colors.HexColor("#e5eaf1")),
+        ("FONTNAME",(0,0),(-1,-1),"Helvetica"),
+        ("FONTNAME",(0,0),(0,-1),"Helvetica-Bold"),
+        ("FONTNAME",(2,0),(2,-1),"Helvetica-Bold"),
+        ("FONTSIZE",(0,0),(-1,-1),8.5),
+        ("VALIGN",(0,0),(-1,-1),"MIDDLE"),
+        ("LEFTPADDING",(0,0),(-1,-1),6),
+        ("RIGHTPADDING",(0,0),(-1,-1),6),
+        ("TOPPADDING",(0,0),(-1,-1),5),
+        ("BOTTOMPADDING",(0,0),(-1,-1),5),
+    ]))
+    story.append(t)
+    story.append(Spacer(1,7*mm))
+
+    if questions:
+        story.append(Paragraph("Answer Review", styles["Heading2"]))
+        for i,q in enumerate(questions):
+            user_answer=answers[i] if i < len(answers) else ""
+            story.append(Paragraph(f"<b>Q{i+1}. {q.get('question','')}</b>", q_style))
+            if q.get("type","mcq")=="written":
+                story.append(Paragraph(f"Your answer: {user_answer or 'Not answered'}", small_style))
+                story.append(Paragraph("Correct answer: Teacher review required", small_style))
+            else:
+                story.append(Paragraph(f"Your answer: {user_answer or 'Not answered'}", small_style))
+                story.append(Paragraph(f"Correct answer: <b>{q.get('answer','')}</b>", small_style))
+                status="Correct" if user_answer==q.get("answer") else "Review"
+                story.append(Paragraph(f"Status: {status}", small_style))
+            story.append(Spacer(1,3*mm))
+    else:
+        story.append(Paragraph("Answer review is not available for this older saved attempt.", small_style))
+
+    story.append(Spacer(1,5*mm))
+    story.append(Paragraph("Generated by ICT Quiz", sub_style))
+    doc.build(story)
+    buf.seek(0)
+    response=make_response(buf.read())
+    response.headers["Content-Type"]="application/pdf"
     response.headers["Content-Disposition"]="attachment; filename=ICT_Quiz_Result.pdf"
     return response
 
@@ -270,6 +353,24 @@ def read_question_form():
         item.update({"options":options,"answer":options[int(ix)]})
     else: item.update({"options":[],"answer":""})
     return item,None
+
+@app.route("/teacher/delete-course",methods=["POST"])
+@role_required("teacher")
+def teacher_delete_course():
+    dept=request.form.get("department","").strip()
+    course=request.form.get("course","").strip()
+    data=load_courses()
+    if dept in data:
+        data[dept]=[c for c in data[dept] if c.get("name")!=course]
+        if not data[dept]:
+            del data[dept]
+        save_json(COURSES_FILE,data)
+        save_json(QUESTIONS_FILE,[q for q in load_questions() if not(q.get("department")==dept and q.get("course")==course)])
+        save_json(RESULTS_FILE,[r for r in load_results() if not(r.get("department")==dept and r.get("course")==course)])
+        if session.get("department")==dept and session.get("course")==course:
+            session.pop("department",None)
+            session.pop("course",None)
+    return redirect(url_for("teacher_courses"))
 
 @app.route("/teacher/add",methods=["GET","POST"])
 @role_required("teacher")

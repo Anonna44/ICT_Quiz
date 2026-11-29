@@ -19,8 +19,8 @@
         <h1>Add Department / Course</h1>
 
         <p class="muted">
-            Add a new department or add a new course to an existing department.
-            Every course must have a unique course code inside its department.
+            Add a new department or course. You can also delete an existing course.
+            Deleting a course removes its questions and saved exam results.
         </p>
 
         {% if error %}
@@ -64,6 +64,29 @@
                 Save Department / Course
             </button>
         </form>
+        <section class="course-manage-list">
+            <h2>Existing Courses</h2>
+            {% for department, department_courses in courses.items() %}
+            <div class="manage-department">
+                <h3>{{ department }}</h3>
+                {% for course in department_courses %}
+                <div class="manage-course-row">
+                    <div>
+                        <strong>{{ course.name }}</strong>
+                        <span class="muted">{{ course.code }}</span>
+                    </div>
+                    <form method="POST" action="{{ url_for('teacher_delete_course') }}" onsubmit="return confirm('Delete this course, its questions and its exam results?');">
+                        <input type="hidden" name="department" value="{{ department }}">
+                        <input type="hidden" name="course" value="{{ course.name }}">
+                        <button class="button danger-button" type="submit">Delete Course</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="muted">No courses added yet.</p>
+            {% endfor %}
+        </section>
     </main>
 
 </body>
