@@ -121,20 +121,22 @@
     </main>
 
     <script>
+        // Course list supplied by Flask. Each department contains objects with name and code.
         const courseData = {{ courses | tojson }};
+
         const departmentSelect = document.getElementById("department");
         const courseSelect = document.getElementById("course");
         const courseCodeText = document.getElementById("courseCodeText");
 
         function updateCourses() {
             const department = departmentSelect.value;
-            const selectedCourses = courseData[department] || [];
+            const selectedCourses = Array.isArray(courseData[department]) ? courseData[department] : [];
 
             courseSelect.innerHTML = "";
 
             const firstOption = document.createElement("option");
             firstOption.value = "";
-            firstOption.textContent = "Select Course";
+            firstOption.textContent = selectedCourses.length ? "Select Course" : "No course available";
             courseSelect.appendChild(firstOption);
 
             selectedCourses.forEach(function(course) {
@@ -146,6 +148,7 @@
             });
 
             courseCodeText.textContent = "Course code will appear here.";
+            courseSelect.disabled = selectedCourses.length === 0;
         }
 
         function updateCourseCode() {
@@ -160,6 +163,9 @@
 
         departmentSelect.addEventListener("change", updateCourses);
         courseSelect.addEventListener("change", updateCourseCode);
+
+        // Load the correct course list immediately and also after the page is ready.
+        updateCourses();
     </script>
 
 </body>

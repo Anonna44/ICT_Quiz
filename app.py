@@ -337,8 +337,8 @@ def teacher_add_course():
         data=load_courses()
         if dept and name and code and not any(c["name"].lower()==name.lower() or c["code"].upper()==code for c in data.get(dept,[])):
             data.setdefault(dept,[]).append({"name":name,"code":code}); save_json(COURSES_FILE,data); return redirect(url_for("teacher_courses"))
-        return render_template("course_manage.html",error="Check department, course name and unique course code.",departments=list(data))
-    return render_template("course_manage.html",error=None,departments=list(load_courses()))
+        return render_template("course_manage.html",error="Check department, course name and unique course code.",departments=list(data),courses=data)
+    return render_template("course_manage.html",error=None,departments=list(load_courses()),courses=load_courses())
 
 def read_question_form():
     kind=request.form.get("type","mcq")
