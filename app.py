@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, session, m
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
 from datetime import datetime
-import json, os, random, secrets, io, csv
+import json, os, random, secrets, io, csv, re
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-key-before-deployment")
@@ -340,6 +340,162 @@ def teacher_add_course():
         return render_template("course_manage.html",error="Check department, course name and unique course code.",departments=list(data),courses=data)
     return render_template("course_manage.html",error=None,departments=list(load_courses()),courses=load_courses())
 
+
+def parse_word_questions(file_storage):
+    """Read MCQ questions from a .docx Word file.
+
+    Supported table format:
+    Question | Option A | Option B | Option C | Option D | Answer | Marks
+
+    Supported paragraph format:
+    Question 1: ...
+    A. ...
+    B. ...
+    C. ...
+    D. ...
+    Answer: B
+    Marks: 1
+    """
+    from docx import Document
+
+    filename=(file_storage.filename or "").lower()
+    if not filename.endswith(".docx"):
+        return [], "Please upload a Microsoft Word .docx file."
+
+    try:
+        document=Document(file_storage)
+    except Exception:
+        return [], "The Word file could not be read. Please upload a valid .docx file."
+
+    parsed=[]
+
+    def clean(value):
+        return re.sub(r"\s+", " ", str(value or "")).strip()
+
+    def answer_text(answer, options):
+        a=clean(answer)
+        if not a:
+            return ""
+        m=re.match(r"^(?:option\s*)?([A-D])(?:[\).:\-])?$", a, re.I)
+        if m:
+            return options[ord(m.group(1).upper())-65]
+        # Also accept 1/2/3/4
+        if a in ("1","2","3","4"):
+            return options[int(a)-1]
+        return a
+
+    # First read tables. A table is the easiest and most reliable Word format.
+    for table in document.tables:
+        if not table.rows:
+            continue
+        rows=[[clean(cell.text) for cell in row.cells] for row in table.rows]
+        header=[re.sub(r"[^a-z0-9]", "", x.lower()) for x in rows[0]]
+        has_header=any(x in header for x in ("question","questiontext","optiona","a","answer","correctanswer"))
+        start=1 if has_header else 0
+
+        def col(*names):
+            for n in names:
+                if n in header:
+                    return header.index(n)
+            return None
+
+        qcol=col("question","questiontext","q")
+        acol=col("optiona","a")
+        bcol=col("optionb","b")
+        ccol=col("optionc","c")
+        dcol=col("optiond","d")
+        anscol=col("answer","correctanswer","correctoption","correct")
+        markscol=col("marks","mark")
+
+        if qcol is None and not has_header:
+            # Assume the first 6 columns are Question, A, B, C, D, Answer.
+            qcol,acol,bcol,ccol,dcol,anscol=0,1,2,3,4,5
+
+        if qcol is None:
+            continue
+
+        for row in rows[start:]:
+            if len(row)<=qcol:
+                continue
+            q=clean(row[qcol])
+            if not q:
+                continue
+            opts=[]
+            for idx in (acol,bcol,ccol,dcol):
+                opts.append(clean(row[idx]) if idx is not None and idx < len(row) else "")
+            if len(opts) != 4 or any(not x for x in opts):
+                continue
+            answer=answer_text(row[anscol] if anscol is not None and anscol < len(row) else "", opts)
+            marks=clean(row[markscol]) if markscol is not None and markscol < len(row) else "1"
+            parsed.append({"question":q,"options":opts,"answer":answer,"marks":marks})
+
+    # Then read paragraphs for the simple Question/A/B/C/D/Answer format.
+    lines=[clean(p.text) for p in document.paragraphs if clean(p.text)]
+    i=0
+    while i < len(lines):
+        line=lines[i]
+        qm=re.match(r"^(?:question\s*)?(\d+)[\.\):\-]?\s*(.+)$", line, re.I)
+        if not qm:
+            i += 1
+            continue
+
+        q=clean(qm.group(2))
+        opts=[]
+        answer=""
+        marks="1"
+        j=i+1
+        while j < len(lines) and len(opts)<4:
+            om=re.match(r"^([A-D])[\.\):\-]\s*(.+)$", lines[j], re.I)
+            if om:
+                opts.append(clean(om.group(2)))
+                j += 1
+            else:
+                break
+        if len(opts)==4:
+            if j < len(lines):
+                am=re.match(r"^(?:correct\s*)?answer\s*[:\-]\s*(.+)$", lines[j], re.I)
+                if am:
+                    answer=answer_text(am.group(1),opts)
+                    j += 1
+            if j < len(lines):
+                mm=re.match(r"^marks?\s*[:\-]\s*(.+)$", lines[j], re.I)
+                if mm:
+                    marks=clean(mm.group(1))
+                    j += 1
+            if answer:
+                parsed.append({"question":q,"options":opts,"answer":answer,"marks":marks})
+                i=j
+                continue
+        i += 1
+
+    if not parsed:
+        return [], (
+            "No questions were found. Use the sample Word format: "
+            "Question, Option A, Option B, Option C, Option D, Answer, Marks."
+        )
+
+    # Validate and remove exact duplicate question entries from the same upload.
+    final=[]
+    seen=set()
+    for item in parsed:
+        key=item["question"].casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        if len(set(item["options"])) != 4:
+            continue
+        if item["answer"] not in item["options"]:
+            return [], f'Answer does not match any option for question: "{item["question"]}"'
+        try:
+            marks=max(0.25,float(item["marks"] or 1))
+        except ValueError:
+            marks=1
+        item["marks"]=marks
+        item["type"]="mcq"
+        final.append(item)
+
+    return final, None
+
 def read_question_form():
     kind=request.form.get("type","mcq")
     question=request.form.get("question","").strip()
@@ -371,6 +527,55 @@ def teacher_delete_course():
             session.pop("department",None)
             session.pop("course",None)
     return redirect(url_for("teacher_courses"))
+
+
+@app.route("/teacher/import-word", methods=["GET", "POST"])
+@role_required("teacher")
+def teacher_import_word():
+    if request.method == "POST":
+        uploaded=request.files.get("word_file")
+        if not uploaded or not uploaded.filename:
+            return render_template("teacher_import.html", error="Please choose a Word .docx file.", imported=0)
+        questions,error=parse_word_questions(uploaded)
+        if error:
+            return render_template("teacher_import.html", error=error, imported=0)
+
+        dept=session.get("department")
+        course=session.get("course")
+        info=course_info(dept,course) or {}
+        course_code=info.get("code","")
+        data=load_questions()
+        next_id=max([int(x.get("id",0)) for x in data] or [0])+1
+
+        existing_questions={
+            (q.get("department"),q.get("course"),clean_question_key(q.get("question","")))
+            for q in data
+        }
+        added=0
+        skipped=0
+        for q in questions:
+            key=(dept,course,clean_question_key(q["question"]))
+            if key in existing_questions:
+                skipped += 1
+                continue
+            q.update({
+                "id":next_id,
+                "department":dept,
+                "course":course,
+                "course_code":course_code
+            })
+            data.append(q)
+            existing_questions.add(key)
+            next_id += 1
+            added += 1
+
+        save_json(QUESTIONS_FILE,data)
+        return render_template("teacher_import.html", error=None, imported=added, skipped=skipped)
+
+    return render_template("teacher_import.html", error=None, imported=0, skipped=0)
+
+def clean_question_key(value):
+    return re.sub(r"\s+", " ", str(value or "")).strip().casefold()
 
 @app.route("/teacher/add",methods=["GET","POST"])
 @role_required("teacher")

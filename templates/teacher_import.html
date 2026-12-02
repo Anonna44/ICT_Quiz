@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz | Import Word Questions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-page">
+<main class="narrow card">
+    <a class="back-link" href="{{ url_for('teacher_dashboard') }}">← Teacher Dashboard</a>
+
+    <p class="eyebrow">QUESTION BANK · WORD IMPORT</p>
+    <h1>Import Questions from Word</h1>
+
+    <div class="info-box">
+        <strong>Current Course:</strong> {{ session.get('course') }}<br>
+        <strong>Department:</strong> {{ session.get('department') }}
+    </div>
+
+    {% if error %}
+    <div class="alert">{{ error }}</div>
+    {% endif %}
+
+    {% if imported %}
+    <div class="success-box">
+        <strong>{{ imported }} question(s) added successfully.</strong>
+        {% if skipped %} {{ skipped }} duplicate question(s) were skipped.{% endif %}
+    </div>
+    <a class="button full-width" href="{{ url_for('teacher_dashboard') }}">Back to Question Bank</a>
+    {% else %}
+
+    <div class="import-instructions">
+        <h2>How to prepare the Word file</h2>
+        <p>Use a table with these columns:</p>
+        <p><strong>Question | Option A | Option B | Option C | Option D | Answer | Marks</strong></p>
+        <p>For Answer, you can write <strong>A, B, C, D</strong> or the exact correct option.</p>
+
+        <h3>Example</h3>
+        <div class="word-example">
+            <p><strong>Question:</strong> Which language defines the structure of a web page?</p>
+            <p>A. Python</p>
+            <p>B. HTML</p>
+            <p>C. C++</p>
+            <p>D. SQL</p>
+            <p><strong>Answer:</strong> B</p>
+            <p><strong>Marks:</strong> 1</p>
+        </div>
+
+        <p class="muted">
+            The uploaded questions will automatically be added to the course currently selected by the teacher.
+            Duplicate question text is skipped.
+        </p>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label for="word_file">Choose Word File (.docx)</label>
+        <input id="word_file" name="word_file" type="file" accept=".docx" required>
+        <button class="button full-width" type="submit">Upload Word & Add Questions</button>
+    </form>
+
+    {% endif %}
+</main>
+</body>
+</html>

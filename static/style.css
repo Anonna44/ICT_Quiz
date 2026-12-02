@@ -798,3 +798,29 @@ th {
         align-items: stretch;
     }
 }
+
+
+.info-box,.success-box{
+    background:#eef8f3;
+    border:1px solid #c8ead8;
+    border-radius:12px;
+    padding:14px 16px;
+    margin:16px 0;
+}
+.success-box{background:#ecfdf3;color:#166534;}
+.import-instructions{
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    border-radius:14px;
+    padding:18px;
+    margin:18px 0;
+}
+.import-instructions h2{margin-top:0;}
+.word-example{
+    background:#fff;
+    border:1px dashed #94a3b8;
+    border-radius:10px;
+    padding:14px;
+    margin:12px 0;
+}
+.word-example p{margin:5px 0;}

@@ -30,3 +30,20 @@ Run locally
 
 For deployment with Render/Gunicorn, use the existing requirements.txt and start command:
    gunicorn app:app
+
+
+NEW: Word Question Import
+- Teacher can select a course and click "Import Word Questions".
+- Upload a .docx Word file.
+- Questions are automatically added to the currently selected course.
+- Supported Word table columns: Question, Option A, Option B, Option C, Option D, Answer, Marks.
+- Answer can be A/B/C/D, 1/2/3/4, or the exact option text.
+- A simple paragraph format is also supported:
+  Question 1: ...
+  A. ...
+  B. ...
+  C. ...
+  D. ...
+  Answer: B
+  Marks: 1
+- Duplicate question text is skipped automatically.

@@ -26,6 +26,9 @@
                 <a class="button" href="{{ url_for('teacher_add') }}">
                     + Add Question
                 </a>
+                <a class="button button-secondary" href="{{ url_for('teacher_import_word') }}">
+                    Import Word Questions
+                </a>
                 <a class="button button-secondary" href="{{ url_for('teacher_courses') }}">
                     Change Course
                 </a>
@@ -71,6 +74,9 @@
                 <div class="actions">
                     <a class="button" href="{{ url_for('teacher_add') }}">
                         + Add Question
+                    </a>
+                    <a class="button button-secondary" href="{{ url_for('teacher_import_word') }}">
+                        Import Word Questions
                     </a>
 
                     {% if questions %}
