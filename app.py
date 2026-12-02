@@ -91,7 +91,15 @@ def sign_in(role):
 
 @app.route("/")
 def home():
-    return render_template("home.html", departments=list(load_courses()), courses=load_courses())
+    return render_template("home.html")
+
+@app.route("/login-choice")
+def login_choice():
+    return render_template("login_choice.html")
+
+@app.route("/register-choice")
+def register_choice():
+    return render_template("register_choice.html")
 
 @app.route("/login",methods=["GET","POST"])
 def login():
@@ -250,11 +258,11 @@ def build_result_pdf(r, questions, answers):
 
     info=[
         ["Student", str(r.get("student_username","")), "Student ID", str(r.get("student_id","") or "")],
-        ["Department", str(r.get("department","")), "Course", f"{r.get('course','')} ({r.get('course_code','')})"],
-        ["Level", str(r.get("level","") or ""), "Term", str(r.get("term","") or "")],
+        ["Department", str(r.get("department","") or ""), "Course Title", str(r.get("course","") or "")],
+        ["Course Code", str(r.get("course_code","") or ""), "Level", str(r.get("level","") or "")],
+        ["Term", str(r.get("term","") or ""), "Exam Date", str(r.get("date","") or "")],
         ["Score", f"{r.get('score',0)} / {r.get('total',0)}", "Percentage", f"{r.get('percentage',0)}%"],
         ["Correct", str(r.get("correct",0)), "Wrong", str(r.get("wrong",0))],
-        ["Date", str(r.get("date","")), "", ""],
     ]
     t=Table(info,colWidths=[28*mm,62*mm,28*mm,62*mm])
     t.setStyle(TableStyle([

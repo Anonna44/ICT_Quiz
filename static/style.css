@@ -824,3 +824,7 @@ th {
     margin:12px 0;
 }
 .word-example p{margin:5px 0;}
+
+
+.stacked-actions { flex-direction: column; align-items: stretch; gap: 12px; }
+.home-actions-only { max-width: 900px; margin-left: auto; margin-right: auto; }

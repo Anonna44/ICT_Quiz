@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz | Create Account</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="narrow card">
+<a class="back-link" href="{{ url_for('home') }}">← Home</a>
+<div class="brand-mark small-mark">Q</div>
+<p class="eyebrow">CREATE ACCOUNT</p>
+<h1>Choose Account Type</h1>
+<p class="muted">Create a student or teacher account. Department and course are selected later.</p>
+<div class="panel-actions stacked-actions">
+<a class="button full-width" href="{{ url_for('student_register') }}">Student Account</a>
+<a class="button teacher-button full-width" href="{{ url_for('teacher_register') }}">Teacher Account</a>
+</div>
+</main>
+</body>
+</html>

@@ -3,106 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ICT Quiz | BAUST</title>
+    <title>Quiz Application | BAUST</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body class="home-page">
 
-    <main class="home-wrap">
-        <header class="topbar">
-            <div class="brand">
-                <span class="brand-dot">Q</span>
-                <div>
-                    <strong>ICT Quiz</strong>
-                    <small>Multi-Department & Multi-Course Exam Platform</small>
-                </div>
+<main class="home-wrap">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-dot">Q</span>
+            <div>
+                <strong>Quiz Application</strong>
+                <small>Bangladesh Army University of Science and Technology</small>
             </div>
-        </header>
+        </div>
+    </header>
 
-        <section class="baust-hero">
-            <div class="home-baust-logo-wrap">
-                <img class="home-baust-logo" src="{{ url_for('static', filename='baust-logo.webp') }}" alt="BAUST Logo">
-            </div>
+    <section class="baust-hero">
+        <div class="home-baust-logo-wrap">
+            <img class="home-baust-logo" src="{{ url_for('static', filename='baust-logo.webp') }}" alt="BAUST Logo">
+        </div>
 
-            <h2 class="baust-full-name">Bangladesh Army University of Science and Technology</h2>
+        <h2 class="baust-full-name">Bangladesh Army University of Science and Technology</h2>
+        <h1>Welcome to Quiz Application</h1>
+        <p class="lead center-lead">
+            Create an account or login to continue. Department, course, course code,
+            level and term will be selected on the next page.
+        </p>
+    </section>
 
-            <h1>Welcome to ICT Quiz</h1>
-
-            <p class="lead center-lead">
-                A simple quiz platform where students can take course exams
-                and teachers can manage questions and view student results.
+    <section class="panel-grid home-actions-only">
+        <article class="panel-card">
+            <div class="panel-icon">+</div>
+            <h2>Create Account</h2>
+            <p>
+                Create your student or teacher account first.
             </p>
-        </section>
-
-        <section class="panel-grid">
-            <article class="panel-card">
-                <div class="panel-icon">S</div>
-                <h2>Student Panel</h2>
-                <p>
-                    Create a student account, select your department and course,
-                    take the exam and see your result.
-                </p>
-                <div class="panel-actions">
-                    <a class="button" href="{{ url_for('login') }}">
-                        Student Login
-                    </a>
-                    <a class="button button-secondary" href="{{ url_for('student_register') }}">
-                        Create Account
-                    </a>
-                </div>
-            </article>
-
-            <article class="panel-card">
-                <div class="panel-icon teacher-icon">T</div>
-                <h2>Teacher Panel</h2>
-                <p>
-                    Create a teacher account, select a course, add or update
-                    questions and check student scores and details.
-                </p>
-                <div class="panel-actions">
-                    <a class="button teacher-button" href="{{ url_for('teacher_login') }}">
-                        Teacher Login
-                    </a>
-                    <a class="button button-secondary" href="{{ url_for('teacher_register') }}">
-                        Create Account
-                    </a>
-                </div>
-            </article>
-        </section>
-
-        <section class="course-preview">
-            <div class="review-heading center-heading">
-                <p class="eyebrow">AVAILABLE COURSES</p>
-                <h2>Departments & Courses</h2>
-                <p class="muted">
-                    Course codes are shown so students and teachers can easily
-                    identify each course.
-                </p>
+            <div class="panel-actions">
+                <a class="button" href="{{ url_for('register_choice') }}">
+                    Create Account
+                </a>
             </div>
+        </article>
 
-            <div class="department-grid">
-                {% for department, department_courses in courses.items() %}
-                <article class="department-card">
-                    <span class="dept-icon">D</span>
-                    <h3>{{ department }}</h3>
-
-                    <div class="course-list">
-                        {% for course in department_courses %}
-                        <span>
-                            <strong>{{ course.code }}</strong>
-                            - {{ course.name }}
-                        </span>
-                        {% endfor %}
-                    </div>
-                </article>
-                {% endfor %}
+        <article class="panel-card">
+            <div class="panel-icon teacher-icon">→</div>
+            <h2>Log In</h2>
+            <p>
+                Already have an account? Login and continue to your panel.
+            </p>
+            <div class="panel-actions">
+                <a class="button teacher-button" href="{{ url_for('login_choice') }}">
+                    Log In
+                </a>
             </div>
-        </section>
-    </main>
+        </article>
+    </section>
+</main>
 
-    <footer>
-        Bangladesh Army University of Science and Technology &copy; 2026
-    </footer>
+<footer>
+    Bangladesh Army University of Science and Technology &copy; 2026
+</footer>
 
 </body>
 </html>

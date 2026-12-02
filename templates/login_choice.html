@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz | Login</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="narrow card">
+<a class="back-link" href="{{ url_for('home') }}">← Home</a>
+<div class="brand-mark small-mark">Q</div>
+<p class="eyebrow">LOGIN</p>
+<h1>Choose Login Panel</h1>
+<p class="muted">Select your account type. Department and course are selected after login.</p>
+<div class="panel-actions stacked-actions">
+<a class="button full-width" href="{{ url_for('login') }}">Student Login</a>
+<a class="button teacher-button full-width" href="{{ url_for('teacher_login') }}">Teacher Login</a>
+</div>
+</main>
+</body>
+</html>
